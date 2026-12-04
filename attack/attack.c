@@ -110,7 +110,7 @@ int main()
 	gpio_put(POWER_PIN, 1);
 	gpio_set_dir(POWER_PIN, GPIO_OUT);
 
-	gpio_put(LED_PIN, 0);
+	pwm_set_gpio_level(LED_PIN, 0);
 
 	// -- Ensure that the target exploit firmware has been loaded into the target's SRAM before preceeding --
 
@@ -121,7 +121,7 @@ int main()
 	}
 
 	// Drop the power
-	gpio_put(LED_PIN, 1);
+	pwm_set_gpio_level(LED_PIN, 255);
 	gpio_put(POWER_PIN, 0);
 
 	// Wait for reset to go low
